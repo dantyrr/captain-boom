@@ -1,0 +1,51 @@
+@font-face { font-family: "Pirata One"; src: url(../fonts/pirata-one.woff2) format("woff2"); }
+@font-face { font-family: "Kalam"; font-weight: 700; src: url(../fonts/kalam.woff2) format("woff2"); }
+:root { color-scheme: light; --ink: #23180f; --paper: #fff6dc; --red: #e0362c; --gold: #ffc825; --sea: #4fc0c6; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { background: var(--sea); color: var(--ink); font: 700 18px/1.35 "Kalam", "Comic Sans MS", cursive; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.tools { position: fixed; top: 10px; right: 12px; display: flex; gap: 8px; z-index: 3; }
+button { font: inherit; color: var(--ink); cursor: pointer; border: 3px solid var(--ink); background: var(--paper); touch-action: manipulation; }
+.tools button { width: 46px; height: 46px; padding: 8px; border-radius: 50% 46% 52% 48%; }
+.tools svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.quiet .on { display: none; } body:not(.quiet) .off { display: none; }
+.go, .home { min-height: 54px; padding: 8px 26px; border-radius: 14px 20px 12px 22px; box-shadow: 0 5px 0 var(--ink); }
+.go { background: var(--red); color: var(--paper); font: 400 32px/1.1 "Pirata One", Georgia, serif; }
+.go:active, .home:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+button:focus-visible, input:focus-visible + span { outline: 4px solid var(--gold); outline-offset: 3px; }
+section { position: fixed; inset: 0; z-index: 2; display: grid; justify-items: center; padding: 16px; text-align: center; overflow: auto; }
+h1, h2 { font: 400 42px/1.05 "Pirata One", Georgia, serif; margin: 0; text-wrap: balance; }
+#title { align-content: start; gap: 14px; padding-top: 42vh; }
+#title h1 { font-size: clamp(54px, 9.5vh, 96px); line-height: .9; color: var(--paper); -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill; }
+.picks { display: flex; gap: 10px; border: 0; padding: 0; margin: 0; }
+.picks input { position: absolute; opacity: 0; }
+.picks span { display: grid; padding: 6px 14px; min-height: 52px; border: 3px solid var(--ink); border-radius: 14px 18px 16px 12px; background: var(--paper); font-size: 15px; line-height: 1.2; cursor: pointer; }
+.picks b { font-size: 19px; } .picks input:checked + span { background: var(--gold); box-shadow: 0 4px 0 var(--ink); }
+#map, #setup, #shop { padding: 0; background: var(--sea); touch-action: pan-y; align-content: start; overscroll-behavior: contain; }
+#map:not([hidden]), #setup:not([hidden]), #shop:not([hidden]) { display: block; overflow-y: auto; }
+.sheet { box-sizing: border-box; margin: 0 auto; display: grid; gap: 14px; align-content: start; width: min(620px, 100%); min-height: 100dvh; padding: 0 16px 40px; background: var(--paper); border-inline: 4px solid var(--ink); }
+.sheet *, .sheet { touch-action: pan-y; }
+.sheet header { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; margin: 0 -16px; padding: 10px 74px 10px 16px; text-align: left; position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 3px solid var(--ink); } .sheet header .home { min-height: 46px; padding: 4px 16px; } .sheet h2 { font-size: 34px; }
+.sheet h3 { font: 400 27px/1.1 "Pirata One", Georgia, serif; margin: 6px 0 0; text-align: left; }
+.sheet p { margin: 0; }
+#worlds, #daily, #charms { display: grid; gap: 10px; }
+.stop { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 9px 12px; text-align: left; border-radius: 14px 20px 12px 22px; box-shadow: 0 4px 0 var(--ink); background: #fff; }
+.stop:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); } .stop:disabled { opacity: .5; }
+.stop img, .hero img { width: 54px; height: 54px; object-fit: scale-down; }
+.stop b { display: block; font-size: 19px; line-height: 1.15; } .stop small { display: block; font-size: 15px; line-height: 1.25; }
+.stop i { font-style: normal; font-size: 14px; padding: 2px 9px; border: 2px solid var(--ink); border-radius: 9px; white-space: nowrap; }
+.stop .marks { display: grid; justify-items: end; gap: 5px; }
+.w0 { background: #ffe39a; } .w1 { background: #cfd6ea; } .w2 { background: #b9f0d3; } .chal { background: #e6d1ff; } .stop.on { background: var(--gold); }
+.three { display: flex; } .three svg { width: 22px; fill: #fff; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; } .three .on { fill: var(--gold); }
+.heroes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.hero { display: grid; justify-items: center; align-content: start; gap: 3px; padding: 10px 6px; border-radius: 14px 18px 16px 12px; background: #fff; } .hero img { width: 84px; height: 92px; } .hero b { line-height: 1.1; } .hero small { font-size: 14px; line-height: 1.2; } .hero.on { background: var(--gold); box-shadow: 0 4px 0 var(--ink); } .hero.shut img { filter: brightness(0) opacity(.45); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .two span { height: 100%; justify-items: center; } .two img { height: 46px; }
+#setup .go { justify-self: center; }
+#paused, #over { align-content: center; background: rgb(35 24 15 / .45); }
+.card { display: grid; gap: 14px; justify-items: center; width: min(400px, 100%); padding: 26px 22px 28px; background: var(--paper); border: 4px solid var(--ink); border-radius: 22px 14px 26px 16px; }
+.card p { margin: 0; text-wrap: balance; } .row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+#stars { display: flex; gap: 6px; } #stars svg { width: 64px; fill: #e2d6b4; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; } #stars .on { fill: var(--gold); } #stars svg:nth-child(2) { width: 82px; margin-top: -10px; }
+dl { display: flex; gap: 22px; margin: 0; } dl div { display: flex; flex-direction: column-reverse; } dd { margin: 0; font-size: 34px; line-height: 1.1; } dt { font-size: 14px; }
+@media (max-height: 640px) { #title { padding-top: 36vh; gap: 9px; } #title h1 { font-size: 56px; } }

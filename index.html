@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Captain Boom</title>
+<meta name="claude:search" content="A pirate gates shooter game. Slide left and right to pick gates, grow a cannon crew or fight as a hero or a team, storm forts, guard walls and beat the Skeleton King. Eight levels plus daily and weekly challenges. Drawn like a living ink treasure map, with rock music.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#4fc0c6">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mode="title">
+<canvas id="game" aria-label="Game map"></canvas>
+<div class="tools">
+  <button id="pause" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button id="sound" aria-label="Turn sound off"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M17 9q3 3 0 6"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+</div>
+<section id="title" hidden>
+  <h1 id="name">Captain Boom</h1>
+  <fieldset class="picks" id="levels" aria-label="How hard?"></fieldset>
+  <button class="go" id="start">Set sail!</button>
+  <button class="home" id="toShop">Lucky charms</button>
+</section>
+<section id="map" hidden><div class="sheet">
+  <header><button class="home back">Back</button><h2>Treasure map</h2></header>
+  <div id="daily"></div>
+  <div id="worlds"></div>
+</div></section>
+<section id="setup" hidden><div class="sheet">
+  <header><button class="home back">Back</button><h2>Pick your pirate</h2></header>
+  <div class="heroes" id="heroes"></div>
+  <h3>How do you fight?</h3>
+  <fieldset class="picks two" id="ways" aria-label="How do you fight?"></fieldset>
+  <button class="go" id="fight">Fight!</button>
+</div></section>
+<section id="shop" hidden><div class="sheet">
+  <header><button class="home back">Back</button><h2>Lucky charms</h2></header>
+  <p id="purse"></p>
+  <div id="charms"></div>
+</div></section>
+<section id="paused" hidden><div class="card"><h2>Drop anchor!</h2><p>The skeletons are waiting for you.</p><button class="go" id="resume">Keep playing</button><div class="row"><button class="home" id="retry">Start over</button><button class="home goHome">Map</button></div></div></section>
+<section id="over" hidden><div class="card">
+  <h2 id="overTitle"></h2>
+  <div id="stars" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3l5 12 12 1-9 8 3 13-11-7-11 7 3-13-9-8 12-1z"/></svg><svg viewBox="0 0 40 40"><path d="M20 3l5 12 12 1-9 8 3 13-11-7-11 7 3-13-9-8 12-1z"/></svg><svg viewBox="0 0 40 40"><path d="M20 3l5 12 12 1-9 8 3 13-11-7-11 7 3-13-9-8 12-1z"/></svg></div>
+  <p id="overNote"></p>
+  <dl><div><dt id="sCrewL"></dt><dd id="sCrew"></dd></div><div><dt>skeletons</dt><dd id="sKills"></dd></div><div><dt>gold</dt><dd id="sCoins"></dd></div></dl>
+  <p id="bank"></p>
+  <div class="row"><button class="go" id="again">Play again</button><button class="home" id="replay">Play again</button><button class="home goHome">Map</button></div>
+</div></section>
+<script src="config/theme.js"></script>
+<script src="config/balance.js"></script>
+<script src="data/enemies.js"></script>
+<script src="data/heroes.js"></script>
+<script src="data/gates.js"></script>
+<script src="data/levels.js"></script>
+<script src="data/challenges.js"></script>
+<script src="data/music.js"></script>
+<script src="src/util.js"></script>
+<script src="src/sim.js"></script>
+<script src="src/pen.js"></script>
+<script src="src/sprites.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
